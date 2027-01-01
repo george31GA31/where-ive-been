@@ -239,3 +239,7 @@
 @media (prefers-reduced-motion:reduce) {
   .trip-planner-workspace * { scroll-behavior:auto; }
 }
+
+/* Keep Leaflet and itinerary overlays below the global navigation. */
+#roadTripView .trip-planner-workspace { isolation:isolate; }
+body .sidebar:has(.header-nav-open) { z-index:2000; }
