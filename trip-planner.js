@@ -953,14 +953,14 @@
       create({start:calendarSelectionStart || window.HVSimpleCalendar?.date, end:calendarSelectionEnd || calendarSelectionStart || window.HVSimpleCalendar?.date});
       return;
     }
-    const trigger = event.target.closest('[data-planner-open-trip],[data-planner-record-kind],[data-journey-map],[data-journey-view],[data-calendar-open-journey]');
+    const trigger = event.target.closest('[data-planner-open-trip],[data-planner-record-kind],[data-calendar-open-journey]');
     if (!trigger) return;
     event.preventDefault();
     event.stopImmediatePropagation();
     if (trigger.dataset.plannerOpenTrip) openExisting({tripId:trigger.dataset.plannerOpenTrip});
     else if (trigger.dataset.plannerRecordKind) openExisting(trigger.dataset.plannerRecordKind === 'transport'
       ? {transportId:trigger.dataset.plannerRecordId} : {accommodationId:trigger.dataset.plannerRecordId});
-    else openGroup(trigger.dataset.journeyMap || trigger.dataset.journeyView || trigger.dataset.calendarOpenJourney);
+    else openGroup(trigger.dataset.calendarOpenJourney);
   }, true);
   window.HVTripPlanner = {open, openExisting, openGroup, create, render:renderPage};
   // Old calendar links can still open a saved road journey through this alias.
