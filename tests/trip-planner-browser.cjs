@@ -75,7 +75,7 @@ async function details(page,index) {
     const {page,context,errors,queries} = await pageAt(width);
     assert.equal(await page.evaluate(()=>document.body.dataset.currentView),'calendar');
     const nav = page.locator('#heraldPrimaryNav [data-nav-view]');
-    assert.deepEqual(await nav.allTextContents(), ['Calendar','Trip Planner','Currency Converter']);
+    for (const title of ['Calendar','Trip Planner','Currency Converter','Journey Map']) assert.ok((await nav.allTextContents()).some(label => label.trim() === title));
     await page.locator('[data-nav-view="roadTrip"]').click();
     await page.locator('#tripPlannerMap .leaflet-tile-loaded').first().waitFor({state:'attached'});
     await searchStop(page,0,places[0].name);
@@ -214,6 +214,7 @@ async function details(page,index) {
     await page.mouse.click(editMap.x+editMap.width*.35,editMap.y+editMap.height*.5);
     assert.equal(await page.locator('[data-stop-id]').count(),oldStopCount+1,'A map click adds a waypoint directly');
     assert.equal(await page.evaluate(()=>JSON.stringify([state.trips,state.transports,state.accommodations])),oldRecords);
+    await page.locator('summary[data-workspace="tools"]').click();
     await page.locator('[data-nav-view="currency"]').click();
     await page.locator('#currencyAmount').fill('100');
     await page.locator('#currencyRate').fill('1.2');

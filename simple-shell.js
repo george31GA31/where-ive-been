@@ -3,7 +3,6 @@
   'use strict';
   function boot() {
     if (document.body.dataset.accountPage) return;
-    document.documentElement.dataset.heraldShell = 'simple';
     const announcement = document.createElement('p');
     announcement.className = 'sr-only';
     announcement.setAttribute('role', 'status');
