@@ -159,6 +159,12 @@
       const menu=document.createElement('div');menu.className='header-nav-menu';
       if(workspace==='account')menu.append(accountActions);
       for(const view of views){const link=document.createElement('a');link.href='#/'+ROUTES[view];link.dataset.navView=view;link.textContent=view==='transport'?'Transport':view==='tools'?'Overview':VIEW_TITLES[view];menu.append(link);}
+      if(workspace==='tools'){
+        const trips=document.createElement('a');
+        trips.href='itineraries/';
+        trips.textContent='Itineraries';
+        menu.insertBefore(trips,menu.children[1]);
+      }
       group.append(summary,menu);nav.append(group);
       group.addEventListener('toggle',()=>{if(group.open)qa('.header-nav-group[open]').forEach(other=>{if(other!==group)other.open=false;});});
     }
