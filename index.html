@@ -4,8 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#8d2637" />
-  <meta name="description" content="Herald Voyages — your personal atlas of countries, journeys and travel days." />
-  <title>Calendar — Herald Voyages</title>
+  <meta name="description" content="Explore Heralds itineraries, request a personal plan or use your travel calendar and map." />
+  <title>Heralds | Travel planning and personal atlas</title>
+  <script>
+    // Keep deep links, recovery links and offline access with the tracker.
+    if (!location.hash && !location.search && navigator.onLine) location.replace('./discover/');
+  </script>
+
   <link rel="stylesheet" href="styles.css?v=slaps-flags-1" />
   <link rel="stylesheet" href="accounts.css?v=offline-20261006" />
 <link rel="icon" type="image/png" href="assets/herald-favicon.png?v=master-20261002"><link rel="shortcut icon" href="favicon.ico?v=master-20261002"><link rel="apple-touch-icon" href="assets/herald-favicon.png?v=master-20261002">
@@ -23,8 +28,10 @@
   <link rel="stylesheet" href="motion-workspaces.css?v=20261104-motion">
   <link rel="stylesheet" href="trip-planner.css?v=20261231">
   <link rel="stylesheet" href="simple-calendar.css?v=20261118">
+<link rel="stylesheet" href="herald-tokens.css">
 </head>
 <body data-current-view="calendar">
+<noscript><a href="./discover/">Explore Heralds trips</a></noscript>
   <div id="accountLoadError" class="account-load-error" role="alert" hidden>Could not load your account. Your existing data is safe. <button id="retryAccountLoadBtn" class="secondary">Retry connection</button> <a href="profile/">Account settings</a></div>
   <div class="app-shell">
     <aside class="sidebar">

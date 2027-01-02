@@ -23,7 +23,7 @@ let browser;
   await page.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
   const data = largeAccount(240, 80);
   await page.addInitScript(data => localStorage.setItem('whereIveBeen.data.v2', JSON.stringify(data)), data);
-  await page.goto(origin);
+  await page.goto(origin+'/#/calendar');
   await page.waitForFunction(() => window.HVJourneyLibrary && window.HVCalendar && !document.querySelector('.app-shell').inert);
   await page.waitForTimeout(500);
   await page.evaluate(() => {

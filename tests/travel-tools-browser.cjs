@@ -69,7 +69,7 @@ let browser;
     assert.equal(await page.locator('.workspace-nav.active').innerText(), 'Travel Tools');
     assert.equal(await page.locator('#addStayBtn').isVisible(), false);
     assert.ok(await page.locator('#itineraryRequestForm').count(),'The personal service has its own brief/review journey');
-    assert.match(await page.locator('.planning-activation').innerText(),/not open for sending/);
+    assert.match(await page.locator('.planning-activation').innerText(),/continue to the enquiry form/i);
     assert.equal(await page.locator('#enquiryEmailLink').isVisible(),false,'No unconfigured delivery can claim success');
     await fits();
     await page.screenshot({ path: path.join(out, `plan-${width}-${theme}.png`), fullPage: true });

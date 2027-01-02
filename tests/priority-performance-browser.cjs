@@ -21,7 +21,7 @@ let browser;const reports=[];
   });
   await page.addInitScript(({auth,id})=>{localStorage.setItem('herald.calendar.view.v1','month');localStorage.setItem('whereIveBeen.auth.v1',JSON.stringify(auth));localStorage.setItem('whereIveBeen.localOwner.v1',id);localStorage.setItem('whereIveBeen.importNoticed.'+id,'yes');window.priorityTasks=[];new PerformanceObserver(list=>priorityTasks.push(...list.getEntries().map(entry=>entry.duration))).observe({type:'longtask',buffered:true});},{auth,id});
   const settled=()=>page.waitForFunction(()=>[...document.querySelectorAll('[data-sync-status]')].some(element=>element.textContent==='Saved to account'),null,{timeout:60000});
-  const start=Date.now();await page.goto(origin);await page.waitForFunction(()=>state.stays.length>0&&!document.querySelector('.app-shell').inert,null,{timeout:60000});await settled();const ready=Date.now()-start,metrics=[];
+  const start=Date.now();await page.goto(origin+'/#/calendar');await page.waitForFunction(()=>state.stays.length>0&&!document.querySelector('.app-shell').inert,null,{timeout:60000});await settled();const ready=Date.now()-start,metrics=[];
   // Inspect a populated month while retaining the entire established history.
   await page.evaluate(()=>{calendarCursor=new Date(Date.UTC(2018,0,1));});
   const cdp=await context.newCDPSession(page),heapAtReady=(await cdp.send('Runtime.getHeapUsage')).usedSize;

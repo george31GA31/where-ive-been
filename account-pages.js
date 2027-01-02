@@ -70,14 +70,14 @@
     } catch (error) { message(error.message, true); return; }
     form('loginForm', async () => {
       checked(await client.auth.signInWithPassword({email: $('email').value.trim(), password: $('password').value}));
-      $('password').value = ''; location.assign(WIBAuth.url(''));
+      $('password').value = ''; location.assign(WIBAuth.url('#/calendar'));
     });
     form('registerForm', async () => {
       const data = checked(await client.auth.signUp({email: $('email').value.trim(), password: newPassword(), options: {
         data: {display_name: $('displayName').value.trim()}, emailRedirectTo: WIBAuth.url('profile/')
       }}));
       $('registerForm').reset();
-      if (data.session) location.assign(WIBAuth.url(''));
+      if (data.session) location.assign(WIBAuth.url('#/calendar'));
       else message('Check your email to confirm your Herald account, then log in. Your existing guest data is still safe.');
     });
     form('resetForm', async () => {

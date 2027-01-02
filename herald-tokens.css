@@ -1,0 +1,11 @@
+/* Shared by the atlas, accounts and the trip catalogue. */
+html:root:root {
+ --hv-paper:#f7f5ef; --hv-surface:#fff; --hv-soft:#eeeae1; --hv-line:#d8d7cf;
+ --hv-red:#8d2637; --hv-gold:#b58b42; --hv-blue:#24586a; --hv-ink:#162e36; --hv-muted:#526268;
+ --hv-serif:Georgia,'Times New Roman',serif; --hv-sans:'Avenir Next','Segoe UI',Arial,sans-serif;
+ --ui-radius:10px; --ui-focus:#20718d; --ui-control:46px; --hv-action:#8d2637;
+}
+html:root:root[data-theme=dark]{
+ --hv-paper:#10242b;--hv-surface:#18323b;--hv-soft:#213f49;--hv-line:#46616a;
+ --hv-red:#ffacaa;--hv-blue:#b3d9e4;--hv-ink:#f7f5ef;--hv-muted:#b4c9cf;--ui-focus:#93d8ff;
+}

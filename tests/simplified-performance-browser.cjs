@@ -64,7 +64,7 @@ async function measure(page, name, operation) {
     });
     await page.addInitScript(data => localStorage.setItem('whereIveBeen.data.v2', JSON.stringify(data)), data);
     const started = Date.now();
-    await page.goto(origin + '/');
+    await page.goto(origin + '/#/calendar');
     await page.waitForFunction(() => window.HVCalendar?.ready && window.HVTripPlanner && window.HVSimpleCalendar && !document.querySelector('.app-shell').inert);
     const readyMs = Date.now() - started;
     const before = await page.evaluate(() => JSON.stringify(state));

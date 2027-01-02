@@ -1,0 +1,74 @@
+{
+  "porto": {
+    "alt": "The Luís I Bridge over the Douro in Porto",
+    "src": "https://commons.wikimedia.org/wiki/File:Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG",
+    "by": "Diego Delso",
+    "lic": "CC BY-SA 3.0"
+  },
+  "carmo": {
+    "alt": "Blue and white tiles at Igreja do Carmo in Porto",
+    "src": "https://commons.wikimedia.org/wiki/File:Igreja_dos_Carmelitas_Descalcos_and_Igreja_do_Carmo_in_Porto.jpg",
+    "by": "Krzysztof Golik",
+    "lic": "CC BY-SA 4.0"
+  },
+  "valletta": {
+    "alt": "Valletta’s limestone skyline across the water",
+    "src": "https://commons.wikimedia.org/wiki/File:St_Sebastian_Curtain_%28cropped%29.jpg",
+    "by": "Mandyy88",
+    "lic": "CC BY-SA 4.0"
+  },
+  "harbour": {
+    "alt": "The Grand Harbour from Upper Barrakka Gardens",
+    "src": "https://commons.wikimedia.org/wiki/File:Malta_270915_Valletta_06.jpg",
+    "by": "Oren Rozen",
+    "lic": "CC BY-SA 4.0"
+  },
+  "malta": {
+    "alt": "The Sir Alexander Ball monument in Lower Barrakka Gardens, Valletta",
+    "src": "https://commons.wikimedia.org/wiki/File:Malta_-_Valletta_-_Triq_il-Lvant_-_Lower_Barrakka_Gardens_-_Alexander_Ball_02_ies.jpg",
+    "by": "Frank Vincentz",
+    "lic": "CC BY-SA 3.0"
+  },
+  "gozo": {
+    "alt": "Looking out from Mġarr ix-Xini, Gozo",
+    "src": "https://commons.wikimedia.org/wiki/File:Mgarr_Ix-Xini_large.jpg",
+    "by": "Radoneme at English Wikipedia",
+    "lic": "Public domain"
+  },
+  "tobago": {
+    "alt": "The beach at Pigeon Point, Tobago",
+    "src": "https://commons.wikimedia.org/wiki/File:Pigeon_Point_beach.jpg",
+    "by": "Kp93",
+    "lic": "CC BY-SA 3.0"
+  },
+  "jetty": {
+    "alt": "The thatched jetty at Pigeon Point",
+    "src": "https://commons.wikimedia.org/wiki/File:Pigeon_Point_jetty.jpg",
+    "by": "Kp93",
+    "lic": "CC BY-SA 3.0"
+  },
+  "castara": {
+    "alt": "Castara Bay on the north coast of Tobago",
+    "src": "https://commons.wikimedia.org/wiki/File:Castara_Bay_%28Tobago_2009%29.jpg",
+    "by": "cheesy 42",
+    "lic": "CC BY 2.0"
+  },
+  "salrei": {
+    "alt": "Sal Rei beach on Boa Vista",
+    "src": "https://commons.wikimedia.org/wiki/File:Sal_Rei_Beach.jpg",
+    "by": "Kojote",
+    "lic": "CC BY-SA 3.0"
+  },
+  "wreck": {
+    "alt": "The remains of Cabo Santa Maria on Boa Vista",
+    "src": "https://commons.wikimedia.org/wiki/File:2023-01-19_MV_Cabo_Santa_Maria_%2852657764337%29.jpg",
+    "by": "Miguel Discart",
+    "lic": "CC BY-SA 2.0"
+  },
+  "atlantic": {
+    "alt": "The wreck on the Atlantic shore of Boa Vista",
+    "src": "https://commons.wikimedia.org/wiki/File:2023-01-19_MV_Cabo_Santa_Maria_%2852657762377%29.jpg",
+    "by": "Miguel Discart",
+    "lic": "CC BY-SA 2.0"
+  }
+}

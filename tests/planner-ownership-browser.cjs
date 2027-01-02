@@ -28,7 +28,7 @@ let browser;
     return fs.existsSync(file)?route.fulfill({path:file,contentType:contentTypes[path.extname(file)]}):route.fulfill({status:404,body:''});
   });
   await page.addInitScript(seed=>localStorage.setItem('whereIveBeen.data.v2',JSON.stringify(seed)),seed);
-  await page.goto(origin);
+  await page.goto(origin+'/#/calendar');
   await page.waitForFunction(()=>window.HVCalendar?.ready&&window.HVTripPlanner&&!document.querySelector('.app-shell').inert);
   const before=await page.evaluate(()=>JSON.stringify([state.transports,state.trips]));
   assert.equal(await page.evaluate(()=>HVTripPlanner.openExisting({transportId:'reassigned-transport'})),true);

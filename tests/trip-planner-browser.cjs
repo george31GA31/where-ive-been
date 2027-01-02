@@ -54,7 +54,7 @@ async function pageAt(width) {
   await page.addInitScript(seed => {
     if (!localStorage.getItem('whereIveBeen.data.v2')) localStorage.setItem('whereIveBeen.data.v2',JSON.stringify(seed));
   }, seed);
-  await page.goto(origin);
+  await page.goto(origin+'/#/calendar');
   await page.waitForFunction(() => window.HVCalendar?.ready && window.HVSimpleCalendar && !document.querySelector('.app-shell').inert);
   return {page,context,errors,queries};
 }

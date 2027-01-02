@@ -66,7 +66,7 @@ async function signedInPage() {
   const page = await context.newPage();
   page.errors = [];
   page.on('pageerror', error => page.errors.push(error.message));
-  await page.goto(origin);
+  await page.goto(origin+'/#/calendar');
   await ready(page);
   return {page,context};
 }
@@ -114,7 +114,7 @@ async function verify(page) {
     await first.page.goto(origin+'/profile/');
     await first.page.locator('#logoutBtn').click();
     await first.page.locator('#signedOutPanel').waitFor();
-    await first.page.goto(origin);
+    await first.page.goto(origin+'/#/calendar');
     await first.page.waitForFunction(() => window.HVCalendar?.ready && window.HVAccountState);
     await first.page.waitForFunction(() => !window.HVAccountState?.userId && !document.querySelector('.app-shell')?.inert);
     assert.ok(logouts >= 1,'The normal sign-out action reaches the intercepted Auth API');
@@ -123,7 +123,7 @@ async function verify(page) {
     await first.page.locator('#loginForm #email').fill(user.email);
     await first.page.locator('#loginForm #password').fill('fictional-fixture-password');
     await first.page.locator('#loginForm button').click();
-    await first.page.waitForURL(origin+'/');
+    await first.page.waitForURL(origin+'/#/calendar');
     await ready(first.page);
     assert.equal(passwordLogins,1,'Returning user signs in through the normal password form');
     await verify(first.page);

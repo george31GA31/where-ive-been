@@ -21,10 +21,10 @@
   };
   const VIEW_TITLES = {
     transport:'Transport', tools:'Travel Tools', notes:'Notes & Checklist', budget:'Budget Planner', currency:'Currency Converter', roadTrip:'Trip Planner', driving:'Road Trip Planner', journeys:'Journey Map', places:'Places', dashboard: 'Home', map: 'Atlas', stays: 'Trips', countries: 'Countries', country: 'Country details', calendar: 'Calendar',
-    stats: 'Travel statistics', homes: 'Home bases', settings: 'Preferences', schengen: 'Schengen calculator', planner: 'Personal itinerary service', stayPlanner: 'Stay planner', rules: 'Entry Requirements', profiles: 'Traveller profiles'
+    stats: 'Travel statistics', homes: 'Home bases', settings: 'Preferences', schengen: 'Schengen calculator', planner: 'Draft a detailed brief', stayPlanner: 'Stay planner', rules: 'Entry Requirements', profiles: 'Traveller profiles'
   };
   const WORKSPACES = {
-    home: { label: 'Home', icon: 'dashboard', view: 'dashboard' },
+    home: { label: 'Dashboard', icon: 'dashboard', view: 'dashboard' },
     trips: { label: 'My travels', icon: 'calendar', view: 'calendar' },
     atlas: { label: 'Atlas', icon: 'map', view: 'map' },
     plan: { label: 'Trip Planner', icon: 'planner', view: 'roadTrip' },
@@ -113,7 +113,7 @@
 
     qa('.brand').forEach((brand) => {
       if(brand.tagName!=='A') {const link=document.createElement('a');link.className=brand.className;link.href=new URL('index.html#/dashboard',rootUrl).href;link.setAttribute('aria-label','Herald Voyages dashboard');link.append(...brand.childNodes);brand.replaceWith(link);brand=link;}
-      if(!document.body.dataset.accountPage)brand.addEventListener('click',e=>{e.preventDefault();navigateToView('dashboard');});
+      brand.href=new URL('discover/',rootUrl).href;brand.setAttribute('aria-label','Heralds home');
       const strong = q('strong', brand);
       const subtitle = q('span:not(.brand-mark)', brand);
       const mark = q('.brand-mark', brand);
@@ -160,10 +160,12 @@
       if(workspace==='account')menu.append(accountActions);
       for(const view of views){const link=document.createElement('a');link.href='#/'+ROUTES[view];link.dataset.navView=view;link.textContent=view==='transport'?'Transport':view==='tools'?'Overview':VIEW_TITLES[view];menu.append(link);}
       if(workspace==='tools'){
-        const trips=document.createElement('a');
-        trips.href='itineraries/';
-        trips.textContent='Itineraries';
-        menu.insertBefore(trips,menu.children[1]);
+        for(const [path,label] of [['plan','Plan my trip'],['destinations','Destinations'],['itineraries','Itineraries']]){
+          const link=document.createElement('a');
+          link.href=new URL(path+'/',rootUrl).href;
+          link.textContent=label;
+          menu.insertBefore(link,menu.children[1]);
+        }
       }
       group.append(summary,menu);nav.append(group);
       group.addEventListener('toggle',()=>{if(group.open)qa('.header-nav-group[open]').forEach(other=>{if(other!==group)other.open=false;});});
@@ -402,7 +404,15 @@
   function installFooter(){
     if(q('.herald-site-footer'))return;const host=document.body.dataset.accountPage?q('.account-page'):q('.main');if(!host)return;
     const href=view=>document.body.dataset.accountPage?new URL('#/'+ROUTES[view],rootUrl).href:'#/'+ROUTES[view],footer=document.createElement('footer');footer.className='herald-site-footer';
-    footer.innerHTML=`<div class="herald-footer-main"><div class="herald-footer-brand"><strong>HERALD VOYAGES</strong><span>Map the journey. Keep the story.</span></div><nav class="herald-footer-links" aria-label="Herald destinations">${[['dashboard','Dashboard'],['map','Atlas'],['journeys','Journey Map'],['calendar','Calendar'],['stays','Trips'],['tools','Travel Tools']].map(([view,label])=>`<a href="${href(view)}">${label}</a>`).join('')}</nav></div><div class="herald-footer-bottom"><span>Personal travel atlas and journey journal</span><span>© ${new Date().getFullYear()} Herald Voyages</span></div>`;host.append(footer);
+    footer.innerHTML=`<div class="herald-footer-main"><div class="herald-footer-brand"><strong>HERALD VOYAGES</strong><span>Map the journey. Keep the story.</span></div><nav class="herald-footer-links" aria-label="Herald destinations">${[['dashboard','Dashboard'],['map','Atlas'],['journeys','Journey Map'],['calendar','Calendar'],['stays','Trips'],['tools','Travel Tools']].map(([view,label])=>`<a href="${href(view)}">${label}</a>`).join('')}</nav></div><div class="herald-footer-bottom"><span>Personal travel atlas and journey journal</span><span>© ${new Date().getFullYear()} Herald Voyages</span></div>`;
+    const links=footer.querySelector('.herald-footer-links');
+    for (const [path,label] of [['discover','Home'],['destinations','Destinations'],['itineraries','Itineraries'],['about','About'],['plan','Plan my trip']]){
+      const link=document.createElement('a');
+      link.href=new URL(path+'/',rootUrl).href;
+      link.textContent=label;
+      links.append(link);
+    }
+    host.append(footer);
   }
 
   function watchDynamicBranding() {
